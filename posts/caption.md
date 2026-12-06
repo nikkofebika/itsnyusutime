@@ -445,3 +445,79 @@ Atau DM aja di @its_nyusutime
 
 ## PO berikutnya dengan gaya ini
 Ganti `PO_TUTUP`, `PO_KIRIM` (dan `REKENING` bila berubah) di bagian atas `scripts/build_po2.py`, lalu jalankan `python3 scripts/build_po2.py`.
+
+---
+
+# Seri edukasi: "Susu Murni vs Susu Kemasan"
+Script: `python3 scripts/build_edukasi.py`. Gaya infografis bersih (krem, pink, hitam), tanpa menyebut merek apa pun.
+
+> Catatan klaim: susu UHT umumnya **tidak** pakai pengawet (awet karena dipanaskan suhu sangat tinggi dan dikemas steril).
+> Karena itu di seri ini kita membandingkan komposisi, proses, kesegaran, dan asal-usul, bukan "pengawet". Slide 5 malah
+> meluruskan mitos itu, supaya akun kelihatan jujur dan kredibel. Jangan tambahkan klaim "susu kemasan pakai pengawet"
+> di caption atau balasan komentar.
+
+## Cara posting
+| Platform | File | Format |
+|---|---|---|
+| Instagram feed | `edukasi-4x5/01` → `07` | Carousel 7 slide, urut sesuai nomor |
+| Threads | `edukasi-4x5/01` → `07` (atau `edukasi-single-4x5/S1-perbandingan.png` saja) | Post gambar + caption pendek |
+| TikTok | `edukasi-9x16/01` → `07` | Mode foto (photo carousel) + musik yang lagi tren |
+| Instagram Story | `edukasi-single-9x16/*` | Tambah stiker link WhatsApp |
+
+Versi 9:16 menyisakan ruang kosong di bawah (±250px) supaya tidak tertutup caption dan tombol TikTok.
+
+## Instagram (carousel)
+```
+Susu murni vs susu kemasan, bedanya apa sih? 🥛🐄
+
+Sama-sama susu sapi, tapi beda di komposisi, proses, dan kesegarannya. Geser sampai habis ya 👉
+
+✅ Susu murni It's Nyusu Time: 100% susu sapi, tanpa gula, perisa, penstabil, maupun pengawet
+✅ Diperah di hari yang sama dengan hari pengiriman setiap PO
+✅ Rasa creamy & gurih alami
+
+Fun fact: susu kemasan UHT umumnya awet bukan karena pengawet, tapi karena dipanaskan suhu sangat tinggi lalu dikemas steril. Susu murni nggak lewat proses itu, makanya umurnya pendek. Dan itu justru tanda masih segar 😉
+
+🥛 Pasteurisasi (matang): Rp26.000/liter
+🥛 Raw milk (mentah): Rp25.000/liter, wajib direbus dulu sebelum diminum
+🛵 Antar / COD, GRATIS ONGKIR area Citra Raya (luar area ongkir menyesuaikan jarak)
+
+📲 Order via WhatsApp: 0856-9197-7176
+Simpan post ini biar nggak lupa cara simpan susunya! 📌
+
+#itsnyusutime #susumurni #sususapimurni #sususapisegar #freshmilk #rawmilk #susupasteurisasi #edukasisusu #susucitraraya #citraraya #sususapitangerang
+```
+
+## TikTok
+```
+Susu murni vs susu kemasan, ternyata bedanya di sini 👀🥛 Slide 5 sering bikin kaget! Susu murni It's Nyusu Time 100% susu sapi, diperah di hari pengiriman. Pasteurisasi Rp26rb, raw milk Rp25rb/liter. Gratis ongkir Citra Raya. Order WA 0856-9197-7176 #itsnyusutime #susumurni #sususapi #edukasisusu #freshmilk #fyp
+```
+
+## Threads
+```
+Susu murni vs susu kemasan, bedanya apa? 🥛
+
+• Komposisi: 100% susu vs ada varian yang ditambah gula, perisa & penstabil
+• Proses: pasteurisasi vs dipanaskan suhu sangat tinggi (UHT)
+• Kesegaran: diperah di hari pengiriman vs bisa berminggu-minggu di rak
+
+Fakta: susu UHT umumnya bukan pakai pengawet. Awetnya dari proses panas & kemasan steril.
+
+Mau coba susu murni? Pasteurisasi Rp26rb, raw milk Rp25rb/liter. WA 0856-9197-7176
+```
+
+## Poster tunggal (stok konten setelah carousel)
+File di `edukasi-single-4x5/` (feed IG/Threads) dan `edukasi-single-9x16/` (TikTok/Story).
+
+| Hari | Poster | Caption |
+|---|---|---|
+| +2 | `S3-100-persen-susu` | 100% susu. Titik. 🥛 Tanpa gula, perisa, penstabil, maupun pengawet. Diperah di hari pengiriman, langsung dari peternakan. Pasteurisasi Rp26.000 · Raw milk Rp25.000/liter (wajib direbus). Order WA 0856-9197-7176 #itsnyusutime #susumurni |
+| +4 | `S2-cara-simpan` | Biar susu murnimu tetap segar 🧊 Freezer (beku) 2 minggu, chiller 4–5 hari, kulkas 3 hari, suhu ruang maksimal 3–4 jam. Simpan di rak dalam, jangan di pintu kulkas! Save dulu ya 📌 #itsnyusutime #tipsdapur #susumurni |
+| +6 | `S1-perbandingan` | Kenali sebelum minum: susu murni vs susu kemasan 🥛 Bedanya di komposisi, proses, dan kesegaran. Kamu tim yang mana? Komen di bawah 👇 Order WA 0856-9197-7176 #itsnyusutime #susumurni #edukasisusu |
+
+Tips: `S2-cara-simpan` bagus dikirim juga ke pelanggan via WhatsApp setiap kali susu diantar.
+
+## Kalau ada yang komen "susu kemasan kan pakai pengawet?"
+```
+Sebenarnya susu UHT umumnya nggak pakai pengawet kak 🙏 Awetnya karena dipanaskan suhu sangat tinggi lalu dikemas steril. Bedanya dengan susu murni kami ada di komposisi (100% susu, tanpa tambahan apa pun) dan kesegarannya (diperah di hari pengiriman) 🥛
+```
