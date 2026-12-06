@@ -88,6 +88,12 @@ FAQ = [  # (nama file, topik, pertanyaan, jawaban-html), disusun sesuai urutan r
      "disarankan minum susu sapi sebagai minuman utama, konsultasikan dengan dokter ya."),
     ("diolah-jadi-apa", "Olahan", "Bisa diolah jadi apa aja?",
      chips(["Kopi susu", "Teh susu", "Smoothie", "Puding", "Yogurt", "Kue &amp; roti", "Es krim", "Susu jahe"])),
+    ("sistem-po", "Order", "Apakah It's Nyusu Time pakai sistem PO?",
+     "<b>Iya, kami pakai sistem PO (pre-order).</b> Susu diperah di hari pengiriman sesuai jumlah pesanan, jadi "
+     "belum bisa beli langsung tanpa PO. Jadwal PO selalu kami umumkan di feed &amp; Story Instagram."),
+    ("setelah-po-tutup", "Order", "Bisa pesan setelah PO ditutup?",
+     "<b>Pada dasarnya nggak bisa</b>, tapi coba chat kami dulu aja! Masih bisa atau nggak tergantung total PO yang "
+     "masuk hari itu dan jumlah susu yang bisa diperah di peternakan."),
     ("cara-pesan", "Order", "Cara pesannya gimana?", langkah_order()),
     ("pembayaran", "Pembayaran", "Bayarnya pakai apa?", rekening()),
     ("ongkir", "Pengiriman", "Ongkirnya berapa?",

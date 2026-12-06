@@ -531,7 +531,7 @@ Satu pertanyaan per slide dan **tanpa nomor urut**, jadi bebas diurutkan, dipili
 sebagai konten harian. Setiap slide tanya jawab sudah ada baris "Masih ada pertanyaan? Chat WA".
 File: `faq-4x5/` (feed IG & Threads) dan `faq-9x16/` (TikTok & Story), dengan nama yang sama di kedua folder.
 
-## Rekomendasi urutan (18 slide, batas carousel IG 20)
+## Rekomendasi urutan (20 slide, pas batas carousel IG 20)
 | # | File | Alasan |
 |---|---|---|
 | 1 | `faq-opening` | Pembuka |
@@ -547,14 +547,16 @@ File: `faq-4x5/` (feed IG & Threads) dan `faq-9x16/` (TikTok & Story), dengan na
 | 11 | `faq-rasa-beda` | |
 | 12 | `faq-anak-ibu-hamil` | Penting buat keluarga |
 | 13 | `faq-diolah-jadi-apa` | Bikin pengin beli lebih banyak |
-| 14 | `faq-cara-pesan` | Mulai arahkan ke order |
-| 15 | `faq-pembayaran` | |
-| 16 | `faq-ongkir` | |
-| 17 | `faq-antar-cod` | |
-| 18 | `faq-penutup` | Ajakan DM / WhatsApp |
+| 14 | `faq-sistem-po` | Jelaskan sistem PO sebelum cara pesan |
+| 15 | `faq-setelah-po-tutup` | Jawab yang telat pesan, tetap ajak chat |
+| 16 | `faq-cara-pesan` | Mulai arahkan ke order |
+| 17 | `faq-pembayaran` | |
+| 18 | `faq-ongkir` | |
+| 19 | `faq-antar-cod` | |
+| 20 | `faq-penutup` | Ajakan DM / WhatsApp |
 
 Versi pendek (kalau mau carousel lebih ringkas, 10 slide): opening, pilihan-susu, cara-rebus-raw-milk, pengawet,
-tanpa-tambahan, tahan-berapa-lama, cara-pesan, pembayaran, ongkir, penutup. Sisanya bisa jadi konten harian atau Story.
+tanpa-tambahan, sistem-po, cara-pesan, pembayaran, ongkir, penutup. Sisanya bisa jadi konten harian atau Story.
 
 Tips: posting juga di Story lalu simpan ke **Highlight "FAQ"**.
 
