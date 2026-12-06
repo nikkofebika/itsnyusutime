@@ -1,0 +1,92 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Lilita';src:url(../../fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:'Pacifico';src:url(../../fonts/Pacifico-Regular.ttf)}
+@font-face{font-family:'Baloo';src:url(../../fonts/Baloo2-wght.ttf);font-weight:400 800}
+:root{--ink:#1A1A1A;--cream:#FBF7EF;--pink:#F08A93;--pinkl:#FCE1E3;--green:#2E9A5A;--grey:#8F887C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+.canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Baloo';color:var(--ink);background:var(--cream)}
+.bg{position:absolute;inset:0;z-index:0}
+.content{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;
+  padding:140px 72px 250px;gap:34px}
+.content>*{flex-shrink:0}
+.grow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;
+  gap:30px;min-height:0}
+.grow>*{flex-shrink:0}
+
+.hd{display:flex;align-items:center;gap:18px}
+.hd .lg{width:124px;height:124px}
+.hd .tag{font-weight:800;font-size:24px;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border:3px solid var(--ink);
+  border-radius:999px;background:#fff}
+.hd .pg{margin-left:auto;font-weight:700;font-size:26px;color:var(--grey)}
+.hd .pg b{color:var(--ink);font-size:34px}
+
+.ttl .kick{font-family:'Pacifico';color:var(--pink);font-size:50px;line-height:1.35}
+.ttl h1{font-family:'Lilita';font-weight:400;font-size:96px;line-height:.98;letter-spacing:.5px}
+.ttl .sub{font-size:34px;font-weight:600;line-height:1.25;margin-top:16px;max-width:900px}
+.mk{background:linear-gradient(transparent 60%,var(--pink) 60%,var(--pink) 92%,transparent 92%);padding:0 6px;margin:0 -6px}
+.pk{color:var(--pink)}
+
+.card{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink)}
+.icb{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--pinkl);color:var(--ink);border:3px solid var(--ink)}
+.icb svg{width:58%;height:58%}
+.note{font-size:21px;font-weight:500;line-height:1.3;color:#5d574e}
+
+.ft{display:flex;align-items:center;gap:18px;border-top:3px solid var(--ink);padding-top:22px}
+.fsoc{display:flex;align-items:center;gap:8px}
+.si{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff}
+.si svg{width:30px;height:30px}
+.si.wa{background:var(--pink);color:var(--ink);width:54px;height:54px}
+.si.wa svg{width:36px;height:36px}
+.fsoc b{font-family:'Lilita';font-weight:400;font-size:32px;margin-left:6px}
+.dots{display:flex;gap:9px;margin:0 auto}
+.dots i{width:13px;height:13px;border-radius:50%;background:#D6CFC2}
+.dots i.on{background:var(--pink);width:38px;border-radius:7px}
+.sw{font-family:'Lilita';font-size:32px;background:var(--pink);border:3px solid var(--ink);border-radius:999px;padding:6px 24px}
+.ft.single{justify-content:space-between}
+.fwa{display:flex;align-items:center;gap:12px}
+.fwa b{font-family:'Lilita';font-weight:400;font-size:44px}
+
+.hero{position:relative;display:flex;align-items:center;gap:20px}
+.hero .txt{flex:1}
+.hero .kick{font-family:'Pacifico';color:var(--pink);font-size:52px;line-height:1.3}
+.hero h1{font-family:'Lilita';font-weight:400;font-size:190px;line-height:.85}
+.hero h1 span{display:block;font-size:.62em}
+.hero .disc{flex:none;width:430px;height:430px;border-radius:50%;background:var(--pink);
+  border:4px solid var(--ink);display:grid;place-items:center}
+.hero .disc img{height:450px;margin-top:-40px;filter:drop-shadow(8px 10px 0 rgba(26,26,26,.25))}
+.no{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.no div{display:flex;align-items:center;gap:14px;padding:18px 22px;font-family:'Lilita';
+  font-size:36px;box-shadow:5px 5px 0 var(--ink)}
+.no i{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-style:normal;font-size:30px;line-height:1}
+.fresh{display:flex;align-items:center;gap:20px;background:var(--ink);color:#fff;border-radius:26px;padding:26px 30px;
+  box-shadow:7px 7px 0 var(--pink)}
+.fresh .icb{width:90px;height:90px;background:var(--pink)}
+.fresh h3{font-family:'Lilita';font-weight:400;font-size:42px;line-height:1}
+.fresh p{font-size:26px;font-weight:600;opacity:.85;margin-top:6px}
+.price{display:flex;gap:16px}
+.price div{flex:1;padding:18px 22px;box-shadow:5px 5px 0 var(--ink)}
+.price small{font-weight:700;font-size:24px;color:#5d574e}
+.price b{display:block;font-family:'Lilita';font-weight:400;font-size:56px;line-height:1}
+.price b span{font-size:.5em}
+</style></head>
+<body><div class="canvas"><svg class="bg" viewBox="0 0 1080 1920">
+  <circle cx="1120" cy="-30" r="300" fill="#FCE1E3"/>
+  <circle cx="-120" cy="1190" r="220" fill="#F3ECDF"/>
+  <path d="M1040,960 c30,-50 90,-40 96,6 c6,40 -40,66 -70,56 c-40,-12 -46,-36 -26,-62z" fill="#1A1A1A"/>
+  <path d="M1058,1080 c10,-22 40,-22 44,-2 c3,18 -20,24 -32,18 c-14,-6 -16,-8 -12,-16z" fill="#1A1A1A"/>
+  <path d="M-30,384 c30,-40 80,-30 84,8 c4,34 -36,52 -60,44 c-30,-10 -40,-28 -24,-52z" fill="#1A1A1A"/>
+</svg><div class="content"><header class="hd"><img class="lg" src="../../logo-final/its-nyusu-time-logo.png"><div class="tag">Edukasi Susu</div></header>
+<div class="grow">
+<div class="hero"><div class="txt"><div class="kick">Isinya cuma susu</div><h1>100%<span>SUSU.</span></h1></div>
+  <div class="disc"><img src="../../images/kantong-susu.png"></div></div>
+<div class="no"><div class="card"><i>×</i>Tanpa gula</div><div class="card"><i>×</i>Tanpa perisa</div><div class="card"><i>×</i>Tanpa penstabil</div><div class="card"><i>×</i>Tanpa pengawet</div></div>
+<div class="fresh"><div class="icb"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9v7l4.5 3"/><circle cx="16" cy="16" r="11.5"/></svg></div><div><h3>Diperah di hari pengiriman</h3>
+  <p>Langsung dari peternakan, bukan susu yang lama di rak.</p></div></div>
+<div class="price"><div class="card"><small>Pasteurisasi (matang)</small><b>Rp26.000<span>/liter</span></b></div>
+  <div class="card"><small>Raw milk (wajib direbus)</small><b>Rp25.000<span>/liter</span></b></div></div>
+</div>
+<footer class="ft single"><div class="fwa"><span class="si wa"><svg viewBox="0 0 32 32"><path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.9c0 2.4.7 4.6 1.9 6.5L3.5 28.5l6.3-1.8c1.8 1 3.9 1.6 6.2 1.6 6.9 0 12.5-5.6 12.5-12.4S22.9 3.5 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><g transform="translate(8.6 8.6) scale(.62)"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg></span><b>0856-9197-7176</b></div>
+  <div class="fsoc"><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="5" width="22" height="22" rx="6.5"/><circle cx="16" cy="16" r="5.2"/><circle cx="22.6" cy="9.4" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="si"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M21.6 4h-4.3v15.9a3.7 3.7 0 1 1-3.7-3.7c.4 0 .8.1 1.1.2v-4.4a8 8 0 1 0 6.9 7.9v-8a10.2 10.2 0 0 0 5.9 1.9V9.5A5.9 5.9 0 0 1 21.6 4z"/></svg></span><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M21.5 14.6c-.4-3.6-2.6-5.5-5.7-5.5-2.3 0-4 1-5 2.6"/><path d="M21.6 14.8c-3.8-.9-9.2-.6-9.2 3.1 0 3.6 6.5 3.8 8.4.6 1.3-2.2 1.2-5.4 1-6.5"/><path d="M21.7 15.2c3.3 1.5 4.6 4.7 3.2 7.6-1.7 3.5-5.3 5.2-9 5.2C9.2 28 5 23.4 5 16S9.2 4 15.9 4c5.3 0 8.9 2.7 10.3 7.1"/></svg></span><b>@its_nyusutime</b></div></footer></div></div></body></html>

@@ -1,0 +1,99 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Lilita';src:url(../../fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:'Pacifico';src:url(../../fonts/Pacifico-Regular.ttf)}
+@font-face{font-family:'Baloo';src:url(../../fonts/Baloo2-wght.ttf);font-weight:400 800}
+:root{--ink:#1A1A1A;--cream:#FBF7EF;--pink:#F08A93;--pinkl:#FCE1E3;--green:#2E9A5A;--grey:#8F887C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--cream)}
+.canvas{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Baloo';color:var(--ink);background:var(--cream)}
+.bg{position:absolute;inset:0;z-index:0}
+.content{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;
+  padding:56px 68px 52px;gap:26px}
+.content>*{flex-shrink:0}
+.grow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:safe center;
+  gap:22px;min-height:0}
+.grow>*{flex-shrink:0}
+
+.hd{display:flex;align-items:center;gap:18px}
+.hd .lg{width:108px;height:108px}
+.hd .tag{font-weight:800;font-size:24px;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border:3px solid var(--ink);
+  border-radius:999px;background:#fff}
+.hd .pg{margin-left:auto;font-weight:700;font-size:26px;color:var(--grey)}
+.hd .pg b{color:var(--ink);font-size:34px}
+
+.ttl .kick{font-family:'Pacifico';color:var(--pink);font-size:42px;line-height:1.35}
+.ttl h1{font-family:'Lilita';font-weight:400;font-size:96px;line-height:.98;letter-spacing:.5px}
+.ttl .sub{font-size:30px;font-weight:600;line-height:1.25;margin-top:16px;max-width:900px}
+.mk{background:linear-gradient(transparent 60%,var(--pink) 60%,var(--pink) 92%,transparent 92%);padding:0 6px;margin:0 -6px}
+.pk{color:var(--pink)}
+
+.card{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink)}
+.icb{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--pinkl);color:var(--ink);border:3px solid var(--ink)}
+.icb svg{width:58%;height:58%}
+.note{font-size:19px;font-weight:500;line-height:1.3;color:#5d574e}
+
+.ft{display:flex;align-items:center;gap:18px;border-top:3px solid var(--ink);padding-top:22px}
+.fsoc{display:flex;align-items:center;gap:8px}
+.si{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff}
+.si svg{width:30px;height:30px}
+.si.wa{background:var(--pink);color:var(--ink);width:54px;height:54px}
+.si.wa svg{width:36px;height:36px}
+.fsoc b{font-family:'Lilita';font-weight:400;font-size:32px;margin-left:6px}
+.dots{display:flex;gap:9px;margin:0 auto}
+.dots i{width:13px;height:13px;border-radius:50%;background:#D6CFC2}
+.dots i.on{background:var(--pink);width:38px;border-radius:7px}
+.sw{font-family:'Lilita';font-size:32px;background:var(--pink);border:3px solid var(--ink);border-radius:999px;padding:6px 24px}
+.ft.single{justify-content:space-between}
+.fwa{display:flex;align-items:center;gap:12px}
+.fwa b{font-family:'Lilita';font-weight:400;font-size:44px}
+.ttl h1{font-size:84px}.ttl h1 .l{display:block;white-space:nowrap}.ttl h1 .pk{font-family:'Pacifico';font-size:.55em;margin-right:14px;position:relative;top:-12px}</style></head>
+<body><div class="canvas"><svg class="bg" viewBox="0 0 1080 1350">
+  <circle cx="1120" cy="-30" r="300" fill="#FCE1E3"/>
+  <circle cx="-120" cy="837" r="220" fill="#F3ECDF"/>
+  <path d="M1040,675 c30,-50 90,-40 96,6 c6,40 -40,66 -70,56 c-40,-12 -46,-36 -26,-62z" fill="#1A1A1A"/>
+  <path d="M1058,795 c10,-22 40,-22 44,-2 c3,18 -20,24 -32,18 c-14,-6 -16,-8 -12,-16z" fill="#1A1A1A"/>
+  <path d="M-30,270 c30,-40 80,-30 84,8 c4,34 -36,52 -60,44 c-30,-10 -40,-28 -24,-52z" fill="#1A1A1A"/>
+</svg><div class="content"><header class="hd"><img class="lg" src="../../logo-final/its-nyusu-time-logo.png"><div class="tag">Edukasi Susu</div></header>
+<div class="ttl"><div class="kick">Kenali sebelum minum</div><h1><span class="l">SUSU <span class="mk">MURNI</span></span><span class="l"><span class="pk">vs</span>SUSU KEMASAN</span></h1></div>
+<div class="grow">
+<style>
+.tbl{display:grid;grid-template-columns:200px 1fr 1fr;border:3px solid var(--ink);border-radius:26px;overflow:hidden;
+  background:#fff;box-shadow:7px 7px 0 var(--ink)}
+.tbl>div{padding:11px 16px;border-top:2px solid #E5DED1;display:flex;align-items:center}
+.tbl .th{border-top:none;flex-direction:column;justify-content:center;text-align:center;gap:6px;padding:18px 14px}
+.tbl .th b{font-family:'Lilita';font-weight:400;font-size:30px;line-height:1}
+.tbl .th small{font-size:20px;font-weight:700;opacity:.75}
+.tbl .th img{height:84px}
+.tbl .th .carton{height:74px}
+.tbl .th.us{background:var(--pink)}
+.tbl .th.them{background:#ECE8E0}
+.tbl .th.k{background:#fff}
+.tbl .k{font-family:'Lilita';font-size:27px;line-height:1.05;background:#FBF7EF}
+.tbl .us{background:#FFF1F2;font-weight:700}
+.tbl .them{color:#5d574e;font-weight:600}
+.tbl .c{font-size:22px;line-height:1.18;gap:12px}
+.tbl .c i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-style:normal}
+.tbl .us i{background:var(--green);color:#fff}
+.tbl .us i svg{width:24px;height:24px}
+.tbl .them i{background:#D6CFC2;color:var(--ink);font-family:'Lilita';font-size:22px}
+</style>
+<div class="tbl">
+  <div class="th k"></div>
+  <div class="th us"><img src="../../images/kantong-susu.png"><b>Susu Murni</b><small>It's Nyusu Time</small></div>
+  <div class="th them"><svg class="carton " viewBox="0 0 120 190">
+  <path d="M14 60 L36 26 H84 L106 60 Z" fill="#D9D4CA" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M36 26 L60 60 L84 26" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="30" y="10" width="60" height="18" rx="3" fill="#C9C3B8" stroke="#1A1A1A" stroke-width="5"/>
+  <rect x="14" y="60" width="92" height="122" rx="5" fill="#ECE8E0" stroke="#1A1A1A" stroke-width="5"/>
+  <rect x="14" y="96" width="92" height="44" fill="#C9C3B8"/>
+  <path d="M14 96h92M14 140h92" stroke="#1A1A1A" stroke-width="4"/>
+  <text x="60" y="127" text-anchor="middle" font-family="Lilita" font-size="26" fill="#1A1A1A">UHT</text>
+  <rect x="30" y="152" width="60" height="7" rx="3.5" fill="#B8B1A5"/><rect x="30" y="165" width="40" height="7" rx="3.5" fill="#B8B1A5"/>
+</svg><b>Susu Kemasan</b><small>pabrik (UHT) umumnya</small></div>
+  <div class="k">Komposisi</div><div class="c us"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l5.8 5.8L25 10"/></svg></i>100% susu sapi, tanpa tambahan apa pun</div><div class="c them"><i>–</i>Varian tertentu ditambah gula, perisa &amp; penstabil</div><div class="k">Bahan dasar</div><div class="c us"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l5.8 5.8L25 10"/></svg></i>Susu sapi segar</div><div class="c them"><i>–</i>Sebagian dibuat dari susu bubuk yang dicairkan lagi</div><div class="k">Sampai ke kamu</div><div class="c us"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l5.8 5.8L25 10"/></svg></i>Di hari yang sama dengan diperah</div><div class="c them"><i>–</i>Bisa berminggu-minggu di gudang &amp; rak toko</div><div class="k">Proses</div><div class="c us"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l5.8 5.8L25 10"/></svg></i>Pasteurisasi (matang) atau mentah</div><div class="c them"><i>–</i>Dipanaskan suhu sangat tinggi (UHT ±140°C)</div><div class="k">Rasa</div><div class="c us"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l5.8 5.8L25 10"/></svg></i>Creamy &amp; gurih alami</div><div class="c them"><i>–</i>Seragam, ada aroma “matang” khas UHT</div><div class="k">Umur simpan</div><div class="c us"><i><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.5l5.8 5.8L25 10"/></svg></i>3 hari di kulkas, tanda masih segar</div><div class="c them"><i>–</i>Berbulan-bulan sebelum kemasan dibuka</div>
+</div></div>
+<p class="note">Gambaran umum susu UHT di pasaran, tidak merujuk merek tertentu. Pasteurisasi Rp26.000 · Raw milk
+Rp25.000 per liter (raw milk wajib direbus).</p>
+<footer class="ft single"><div class="fwa"><span class="si wa"><svg viewBox="0 0 32 32"><path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.9c0 2.4.7 4.6 1.9 6.5L3.5 28.5l6.3-1.8c1.8 1 3.9 1.6 6.2 1.6 6.9 0 12.5-5.6 12.5-12.4S22.9 3.5 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><g transform="translate(8.6 8.6) scale(.62)"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg></span><b>0856-9197-7176</b></div>
+  <div class="fsoc"><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="5" width="22" height="22" rx="6.5"/><circle cx="16" cy="16" r="5.2"/><circle cx="22.6" cy="9.4" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="si"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M21.6 4h-4.3v15.9a3.7 3.7 0 1 1-3.7-3.7c.4 0 .8.1 1.1.2v-4.4a8 8 0 1 0 6.9 7.9v-8a10.2 10.2 0 0 0 5.9 1.9V9.5A5.9 5.9 0 0 1 21.6 4z"/></svg></span><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M21.5 14.6c-.4-3.6-2.6-5.5-5.7-5.5-2.3 0-4 1-5 2.6"/><path d="M21.6 14.8c-3.8-.9-9.2-.6-9.2 3.1 0 3.6 6.5 3.8 8.4.6 1.3-2.2 1.2-5.4 1-6.5"/><path d="M21.7 15.2c3.3 1.5 4.6 4.7 3.2 7.6-1.7 3.5-5.3 5.2-9 5.2C9.2 28 5 23.4 5 16S9.2 4 15.9 4c5.3 0 8.9 2.7 10.3 7.1"/></svg></span><b>@its_nyusutime</b></div></footer></div></div></body></html>

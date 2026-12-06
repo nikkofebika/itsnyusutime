@@ -1,0 +1,96 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Lilita';src:url(../../fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:'Pacifico';src:url(../../fonts/Pacifico-Regular.ttf)}
+@font-face{font-family:'Baloo';src:url(../../fonts/Baloo2-wght.ttf);font-weight:400 800}
+:root{--ink:#1A1A1A;--cream:#FBF7EF;--pink:#F08A93;--pinkl:#FCE1E3;--green:#2E9A5A;--grey:#8F887C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+.canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Baloo';color:var(--ink);background:var(--cream)}
+.bg{position:absolute;inset:0;z-index:0}
+.content{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;
+  padding:140px 72px 250px;gap:34px}
+.content>*{flex-shrink:0}
+.grow{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;
+  gap:30px;min-height:0}
+.grow>*{flex-shrink:0}
+
+.hd{display:flex;align-items:center;gap:18px}
+.hd .lg{width:124px;height:124px}
+.hd .tag{font-weight:800;font-size:24px;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;border:3px solid var(--ink);
+  border-radius:999px;background:#fff}
+.hd .pg{margin-left:auto;font-weight:700;font-size:26px;color:var(--grey)}
+.hd .pg b{color:var(--ink);font-size:34px}
+
+.ttl .kick{font-family:'Pacifico';color:var(--pink);font-size:50px;line-height:1.35}
+.ttl h1{font-family:'Lilita';font-weight:400;font-size:96px;line-height:.98;letter-spacing:.5px}
+.ttl .sub{font-size:34px;font-weight:600;line-height:1.25;margin-top:16px;max-width:900px}
+.mk{background:linear-gradient(transparent 60%,var(--pink) 60%,var(--pink) 92%,transparent 92%);padding:0 6px;margin:0 -6px}
+.pk{color:var(--pink)}
+
+.card{background:#fff;border:3px solid var(--ink);border-radius:26px;box-shadow:7px 7px 0 var(--ink)}
+.icb{flex:none;display:grid;place-items:center;border-radius:50%;background:var(--pinkl);color:var(--ink);border:3px solid var(--ink)}
+.icb svg{width:58%;height:58%}
+.note{font-size:21px;font-weight:500;line-height:1.3;color:#5d574e}
+
+.ft{display:flex;align-items:center;gap:18px;border-top:3px solid var(--ink);padding-top:22px}
+.fsoc{display:flex;align-items:center;gap:8px}
+.si{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff}
+.si svg{width:30px;height:30px}
+.si.wa{background:var(--pink);color:var(--ink);width:54px;height:54px}
+.si.wa svg{width:36px;height:36px}
+.fsoc b{font-family:'Lilita';font-weight:400;font-size:32px;margin-left:6px}
+.dots{display:flex;gap:9px;margin:0 auto}
+.dots i{width:13px;height:13px;border-radius:50%;background:#D6CFC2}
+.dots i.on{background:var(--pink);width:38px;border-radius:7px}
+.sw{font-family:'Lilita';font-size:32px;background:var(--pink);border:3px solid var(--ink);border-radius:999px;padding:6px 24px}
+.ft.single{justify-content:space-between}
+.fwa{display:flex;align-items:center;gap:12px}
+.fwa b{font-family:'Lilita';font-weight:400;font-size:44px}
+
+.ttl h1{font-size:118px}
+.ttl h1 .l{display:block;white-space:nowrap}
+.ttl h1 .vs{display:inline-block;font-family:'Pacifico';font-size:.5em;color:var(--pink);margin-right:14px;
+  position:relative;top:-14px}
+.duel{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
+.side{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center}
+.disc{position:relative;width:440px;height:440px;border-radius:50%;border:4px solid var(--ink);
+  display:grid;place-items:center;overflow:visible}
+.side.us .disc{background:var(--pink)}
+.side.them .disc{background:#E6E1D7}
+.side.us img{height:450px;margin-top:-50px;filter:drop-shadow(8px 10px 0 rgba(26,26,26,.25))}
+.side .carton{height:310px;filter:drop-shadow(8px 10px 0 rgba(26,26,26,.15))}
+.lbl{margin-top:22px;font-family:'Lilita';font-size:46px;line-height:1}
+.lbl small{display:block;font-family:'Baloo';font-weight:600;font-size:28px;margin-top:8px;color:#5d574e}
+.vsb{position:absolute;left:50%;top:170px;transform:translateX(-50%) rotate(-6deg);z-index:2;
+  width:110px;height:110px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;
+  font-family:'Lilita';font-size:50px;border:5px solid #fff;box-shadow:0 0 0 4px var(--ink)}
+</style></head>
+<body><div class="canvas"><svg class="bg" viewBox="0 0 1080 1920">
+  <circle cx="1120" cy="-30" r="300" fill="#FCE1E3"/>
+  <circle cx="-120" cy="1190" r="220" fill="#F3ECDF"/>
+  <path d="M1040,960 c30,-50 90,-40 96,6 c6,40 -40,66 -70,56 c-40,-12 -46,-36 -26,-62z" fill="#1A1A1A"/>
+  <path d="M1058,1080 c10,-22 40,-22 44,-2 c3,18 -20,24 -32,18 c-14,-6 -16,-8 -12,-16z" fill="#1A1A1A"/>
+  <path d="M-30,384 c30,-40 80,-30 84,8 c4,34 -36,52 -60,44 c-30,-10 -40,-28 -24,-52z" fill="#1A1A1A"/>
+</svg><div class="content"><header class="hd"><img class="lg" src="../../logo-final/its-nyusu-time-logo.png"><div class="tag">Edukasi Susu</div><div class="pg"><b>1</b>/7</div></header>
+<div class="grow">
+<div class="ttl"><div class="kick">Kenali dulu sebelum minum</div><h1><span class="l">SUSU <span class="mk">MURNI</span></span><span class="l"><span class="vs">vs</span>SUSU KEMASAN</span></h1><p class="sub">Sama-sama susu sapi, tapi beda komposisi, proses, dan kesegarannya. Yuk, cek bedanya!</p></div>
+<div class="duel">
+  <div class="side us"><div class="disc"><img src="../../images/kantong-susu.png"></div>
+    <div class="lbl">Susu Murni<small>diperah di hari pengiriman</small></div></div>
+  <div class="vsb">VS</div>
+  <div class="side them"><div class="disc"><svg class="carton " viewBox="0 0 120 190">
+  <path d="M14 60 L36 26 H84 L106 60 Z" fill="#D9D4CA" stroke="#1A1A1A" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M36 26 L60 60 L84 26" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="30" y="10" width="60" height="18" rx="3" fill="#C9C3B8" stroke="#1A1A1A" stroke-width="5"/>
+  <rect x="14" y="60" width="92" height="122" rx="5" fill="#ECE8E0" stroke="#1A1A1A" stroke-width="5"/>
+  <rect x="14" y="96" width="92" height="44" fill="#C9C3B8"/>
+  <path d="M14 96h92M14 140h92" stroke="#1A1A1A" stroke-width="4"/>
+  <text x="60" y="127" text-anchor="middle" font-family="Lilita" font-size="26" fill="#1A1A1A">UHT</text>
+  <rect x="30" y="152" width="60" height="7" rx="3.5" fill="#B8B1A5"/><rect x="30" y="165" width="40" height="7" rx="3.5" fill="#B8B1A5"/>
+</svg></div>
+    <div class="lbl">Susu Kemasan<small>bisa berbulan-bulan di rak</small></div></div>
+</div>
+</div>
+<footer class="ft"><div class="fsoc"><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="5" width="22" height="22" rx="6.5"/><circle cx="16" cy="16" r="5.2"/><circle cx="22.6" cy="9.4" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="si"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M21.6 4h-4.3v15.9a3.7 3.7 0 1 1-3.7-3.7c.4 0 .8.1 1.1.2v-4.4a8 8 0 1 0 6.9 7.9v-8a10.2 10.2 0 0 0 5.9 1.9V9.5A5.9 5.9 0 0 1 21.6 4z"/></svg></span><span class="si"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M21.5 14.6c-.4-3.6-2.6-5.5-5.7-5.5-2.3 0-4 1-5 2.6"/><path d="M21.6 14.8c-3.8-.9-9.2-.6-9.2 3.1 0 3.6 6.5 3.8 8.4.6 1.3-2.2 1.2-5.4 1-6.5"/><path d="M21.7 15.2c3.3 1.5 4.6 4.7 3.2 7.6-1.7 3.5-5.3 5.2-9 5.2C9.2 28 5 23.4 5 16S9.2 4 15.9 4c5.3 0 8.9 2.7 10.3 7.1"/></svg></span><b>@its_nyusutime</b></div><div class="dots"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <div class="sw">Geser <span>&rarr;</span></div></footer></div></div></body></html>
