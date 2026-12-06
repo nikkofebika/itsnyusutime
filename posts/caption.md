@@ -525,16 +525,38 @@ Sebenarnya susu UHT umumnya nggak pakai pengawet kak 🙏 Awetnya karena dipanas
 ---
 
 # Carousel FAQ: "Tanya Jawab Susu Murni"
-Script: `python3 scripts/build_faq.py`. Isi tanya-jawab ada di daftar `FAQ` di dalam script, ubah teksnya di sana lalu render ulang.
+Script: `python3 scripts/build_faq.py`. Isi tanya-jawab ada di daftar `FAQ` di dalam script.
 
-| Platform | File | Format |
+Satu pertanyaan per slide dan **tanpa nomor urut**, jadi bebas diurutkan, dipilih sebagian, atau diposting satu-satu
+sebagai konten harian. Setiap slide tanya jawab sudah ada baris "Masih ada pertanyaan? Chat WA".
+File: `faq-4x5/` (feed IG & Threads) dan `faq-9x16/` (TikTok & Story), dengan nama yang sama di kedua folder.
+
+## Rekomendasi urutan (18 slide, batas carousel IG 20)
+| # | File | Alasan |
 |---|---|---|
-| Instagram feed | `faq-4x5/01` → `10` | Carousel 10 slide |
-| Threads | `faq-4x5/01` → `10` | Post gambar carousel |
-| TikTok | `faq-9x16/01` → `10` | Mode foto + musik santai |
-| Instagram Story | `faq-9x16/01` → `10` | Lalu simpan ke **Highlight "FAQ"** biar calon pembeli gampang nemu |
+| 1 | `faq-opening` | Pembuka |
+| 2 | `faq-pilihan-susu` | Pertanyaan paling dasar sebelum beli |
+| 3 | `faq-cara-rebus-raw-milk` | Langsung jawab kekhawatiran soal raw milk |
+| 4 | `faq-beda-susu-kemasan` | Nyambung ke seri edukasi |
+| 5 | `faq-pengawet` | Meluruskan mitos, bikin akun kredibel |
+| 6 | `faq-tanpa-tambahan` | Keunggulan utama produk |
+| 7 | `faq-cepat-basi` | Ubah "kelemahan" jadi tanda segar |
+| 8 | `faq-tahan-berapa-lama` | Info simpan yang sering ditanya |
+| 9 | `faq-cara-mencairkan` | Lanjutan penyimpanan |
+| 10 | `faq-lapisan-krim` | Biar pelanggan baru nggak kaget |
+| 11 | `faq-rasa-beda` | |
+| 12 | `faq-anak-ibu-hamil` | Penting buat keluarga |
+| 13 | `faq-diolah-jadi-apa` | Bikin pengin beli lebih banyak |
+| 14 | `faq-cara-pesan` | Mulai arahkan ke order |
+| 15 | `faq-pembayaran` | |
+| 16 | `faq-ongkir` | |
+| 17 | `faq-antar-cod` | |
+| 18 | `faq-penutup` | Ajakan DM / WhatsApp |
 
-Isi: 16 pertanyaan (Q01–Q16) dalam 8 slide: perbandingan, pilihan susu, isi & kesegaran, penyimpanan, rasa, keamanan & olahan, order & bayar, pengiriman. Slide 10 penutup: tanya via DM atau WhatsApp.
+Versi pendek (kalau mau carousel lebih ringkas, 10 slide): opening, pilihan-susu, cara-rebus-raw-milk, pengawet,
+tanpa-tambahan, tahan-berapa-lama, cara-pesan, pembayaran, ongkir, penutup. Sisanya bisa jadi konten harian atau Story.
+
+Tips: posting juga di Story lalu simpan ke **Highlight "FAQ"**.
 
 ## Instagram
 ```
@@ -553,7 +575,7 @@ Simpan post ini biar gampang dicari lagi 📌 dan share ke teman yang suka nyusu
 
 ## TikTok
 ```
-16 pertanyaan yang paling sering ditanya soal susu murni 🥛 Raw milk harus direbus? Tahan berapa lama? Bayarnya gimana? Masih ada pertanyaan? Chat WA 0856-9197-7176 atau DM @its_nyusutime #itsnyusutime #susumurni #faq #rawmilk #fyp
+Pertanyaan yang paling sering ditanya soal susu murni 🥛 Raw milk harus direbus? Tahan berapa lama? Bayarnya gimana? Masih ada pertanyaan? Chat WA 0856-9197-7176 atau DM @its_nyusutime #itsnyusutime #susumurni #faq #rawmilk #fyp
 ```
 
 ## Threads

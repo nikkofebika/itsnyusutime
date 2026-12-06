@@ -5,10 +5,11 @@ Pakai:  python3 scripts/build_faq.py              (semua, render PNG + preview)
         python3 scripts/build_faq.py bayar        (hanya yang namanya mengandung "bayar")
         python3 scripts/build_faq.py --no-render  (HTML saja)
 
-Hasil:  posts/faq-4x5/*.png   1080x1350  carousel feed IG & Threads
-        posts/faq-9x16/*.png  1080x1920  carousel TikTok (mode foto) & Story
+Hasil:  posts/faq-4x5/faq-*.png   1080x1350  carousel feed IG & Threads
+        posts/faq-9x16/faq-*.png  1080x1920  carousel TikTok (mode foto) & Story
         posts/preview-faq.jpg
 
+Satu pertanyaan per slide, tanpa nomor urut, supaya urutan bebas diatur saat posting.
 Isi FAQ ada di daftar FAQ di bawah: ubah teksnya di sana lalu jalankan ulang.
 Jawaban sengaja tidak memuat klaim yang belum dikonfirmasi pemilik (minimal order, izin/sertifikat).
 """
@@ -21,7 +22,6 @@ from build_po2 import ATAS_NAMA, REKENING, sheet  # noqa: E402
 from build_edukasi import BAG, I_CHECK, SIMPAN, page, pick, socials  # noqa: E402
 
 FORMATS = {"faq-4x5": (1080, 1350), "faq-9x16": (1080, 1920)}
-N_SLIDES = 10
 
 
 # ---- isi FAQ: (topik slide, [(pertanyaan, jawaban-html), (pertanyaan, jawaban-html)]) ------------------
@@ -55,140 +55,121 @@ def rekening():
             f'Mau bayar di tempat? Bisa <b>COD</b> saat susu diantar.</p>')
 
 
-FAQ = [
-    ("Soal perbandingan", [
-        ("Apa bedanya susu murni sama susu kemasan?",
-         "Susu murni kami <b>100% susu sapi</b>, diperah di hari pengiriman, tanpa tambahan apa pun. Susu kemasan "
-         "pabrik umumnya lewat proses UHT supaya awet berbulan-bulan, dan sebagian varian ditambah gula, perisa, atau "
-         "penstabil."),
-        ("Susu kemasan pakai pengawet, ya?",
-         "Umumnya <b>nggak</b>. Awetnya karena dipanaskan suhu sangat tinggi (±140°C) lalu dikemas steril. Bedanya "
-         "dengan susu murni ada di proses &amp; kesegaran, bukan pengawet."),
-    ]),
-    ("Soal pilihan susu", [
-        ("Pasteurisasi atau raw milk, pilih yang mana?", pilih_susu()),
-        ("Raw milk harus direbus? Caranya gimana?",
-         "<b>Wajib direbus!</b> Tuang ke panci bersih, panaskan dengan api sedang sambil diaduk sampai mendidih. "
-         "Dinginkan, lalu simpan di kulkas."),
-    ]),
-    ("Soal isi &amp; kesegaran", [
-        ("Ada tambahan gula, perisa, atau pengawet?",
-         "<b>Nggak ada sama sekali.</b> Isinya 100% susu sapi. Yang matang cuma dipasteurisasi, tanpa bahan tambahan "
-         "apa pun."),
-        ("Kok lebih cepat basi dibanding susu kotak?",
-         "Justru itu <b>tanda segar!</b> Tanpa proses UHT dan tanpa tambahan apa pun, umurnya memang pendek. Simpan "
-         "dingin biar tetap awet."),
-    ]),
-    ("Soal penyimpanan", [
-        ("Susunya tahan berapa lama?", simpan_table()),
-        ("Susu beku cara mencairkannya gimana?",
-         "Pindahkan ke kulkas semalaman sampai cair, <b>kocok dulu</b>, lalu segera habiskan. Jangan dibekukan ulang "
-         "ya."),
-    ]),
-    ("Soal rasa", [
-        ("Kenapa ada lapisan krim di atas susu?",
-         "Kalau ada lapisan krim, itu <b>lemak susu alami</b> yang naik ke permukaan. Kocok sebelum diminum biar rata "
-         "&amp; makin creamy."),
-        ("Rasanya kok beda dari susu kotak?",
-         "Susu segar rasanya <b>lebih creamy &amp; gurih alami</b>, tanpa aroma “matang” khas UHT. Rasanya juga bisa "
-         "sedikit beda tergantung pakan &amp; musim, namanya juga alami."),
-    ]),
-    ("Soal keamanan &amp; olahan", [
-        ("Aman buat anak &amp; ibu hamil?",
-         "Aman, asal pilih <b>pasteurisasi</b> atau <b>raw milk yang sudah direbus</b>. Bayi di bawah 1 tahun belum "
-         "disarankan minum susu sapi sebagai minuman utama, konsultasikan dengan dokter ya."),
-        ("Bisa diolah jadi apa aja?",
-         chips(["Kopi susu", "Teh susu", "Smoothie", "Puding", "Yogurt", "Kue &amp; roti", "Es krim", "Susu jahe"])),
-    ]),
-    ("Soal order &amp; bayar", [
-        ("Cara pesannya gimana?", langkah_order()),
-        ("Bayarnya pakai apa?", rekening()),
-    ]),
-    ("Soal pengiriman", [
-        ("Ongkirnya berapa?",
-         f"<b>Gratis ongkir area {ONGKIR_GRATIS}.</b> Di luar area, ongkir menyesuaikan lokasi, langsung tanya via "
-         "DM atau WhatsApp ya."),
-        ("Bisa diantar &amp; COD?",
-         "<b>Bisa!</b> Susu diantar ke rumahmu. Bayarnya boleh transfer atau COD saat susu sampai."),
-    ]),
+FAQ = [  # (nama file, topik, pertanyaan, jawaban-html), disusun sesuai urutan rekomendasi
+    ("pilihan-susu", "Pilihan susu", "Pasteurisasi atau raw milk, pilih yang mana?", pilih_susu()),
+    ("cara-rebus-raw-milk", "Pilihan susu", "Raw milk harus direbus? Caranya gimana?",
+     "<b>Wajib direbus!</b> Tuang ke panci bersih, panaskan dengan api sedang sambil diaduk sampai mendidih. "
+     "Dinginkan, lalu simpan di kulkas."),
+    ("beda-susu-kemasan", "Perbandingan", "Apa bedanya susu murni sama susu kemasan?",
+     "Susu murni kami <b>100% susu sapi</b>, diperah di hari pengiriman, tanpa tambahan apa pun. Susu kemasan "
+     "pabrik umumnya lewat proses UHT supaya awet berbulan-bulan, dan sebagian varian ditambah gula, perisa, atau "
+     "penstabil."),
+    ("pengawet", "Perbandingan", "Susu kemasan pakai pengawet, ya?",
+     "Umumnya <b>nggak</b>. Awetnya karena dipanaskan suhu sangat tinggi (±140°C) lalu dikemas steril. Bedanya "
+     "dengan susu murni ada di proses &amp; kesegaran, bukan pengawet."),
+    ("tanpa-tambahan", "Isi &amp; kesegaran", "Ada tambahan gula, perisa, atau pengawet?",
+     "<b>Nggak ada sama sekali.</b> Isinya 100% susu sapi. Yang matang cuma dipasteurisasi, tanpa bahan tambahan "
+     "apa pun."),
+    ("cepat-basi", "Isi &amp; kesegaran", "Kok lebih cepat basi dibanding susu kotak?",
+     "Justru itu <b>tanda segar!</b> Tanpa proses UHT dan tanpa tambahan apa pun, umurnya memang pendek. Simpan "
+     "dingin biar tetap awet."),
+    ("tahan-berapa-lama", "Penyimpanan", "Susunya tahan berapa lama?", simpan_table()),
+    ("cara-mencairkan", "Penyimpanan", "Susu beku cara mencairkannya gimana?",
+     "Pindahkan ke kulkas semalaman sampai cair, <b>kocok dulu</b>, lalu segera habiskan. Jangan dibekukan ulang "
+     "ya."),
+    ("lapisan-krim", "Rasa", "Kenapa ada lapisan krim di atas susu?",
+     "Kalau ada lapisan krim, itu <b>lemak susu alami</b> yang naik ke permukaan. Kocok sebelum diminum biar rata "
+     "&amp; makin creamy."),
+    ("rasa-beda", "Rasa", "Rasanya kok beda dari susu kotak?",
+     "Susu segar rasanya <b>lebih creamy &amp; gurih alami</b>, tanpa aroma “matang” khas UHT. Rasanya juga bisa "
+     "sedikit beda tergantung pakan &amp; musim, namanya juga alami."),
+    ("anak-ibu-hamil", "Keamanan", "Aman buat anak &amp; ibu hamil?",
+     "Aman, asal pilih <b>pasteurisasi</b> atau <b>raw milk yang sudah direbus</b>. Bayi di bawah 1 tahun belum "
+     "disarankan minum susu sapi sebagai minuman utama, konsultasikan dengan dokter ya."),
+    ("diolah-jadi-apa", "Olahan", "Bisa diolah jadi apa aja?",
+     chips(["Kopi susu", "Teh susu", "Smoothie", "Puding", "Yogurt", "Kue &amp; roti", "Es krim", "Susu jahe"])),
+    ("cara-pesan", "Order", "Cara pesannya gimana?", langkah_order()),
+    ("pembayaran", "Pembayaran", "Bayarnya pakai apa?", rekening()),
+    ("ongkir", "Pengiriman", "Ongkirnya berapa?",
+     f"<b>Gratis ongkir area {ONGKIR_GRATIS}.</b> Di luar area, ongkir menyesuaikan lokasi, langsung tanya via "
+     "DM atau WhatsApp ya."),
+    ("antar-cod", "Pengiriman", "Bisa diantar &amp; COD?",
+     "<b>Bisa!</b> Susu diantar ke rumahmu. Bayarnya boleh transfer atau COD saat susu sampai."),
 ]
 
 
 # ---- komponen ---------------------------------------------------------------------------
-def header(i):
-    return (f'<header class="hd"><img class="lg" src="{LOGO}"><div class="tag">FAQ</div>'
-            f'<div class="pg"><b>{i}</b>/{N_SLIDES}</div></header>')
+def header():
+    return f'<header class="hd"><img class="lg" src="{LOGO}"><div class="tag">FAQ</div></header>'
 
 
-def footer(i, cta="Geser"):
-    dots = "".join(f'<i class="{"on" if n == i else ""}"></i>' for n in range(1, N_SLIDES + 1))
-    return (f'<footer class="ft"><div class="fsoc">{socials()}</div><div class="dots">{dots}</div>'
-            f'<div class="sw">{cta} <span>&rarr;</span></div></footer>')
+def footer(cta="Geser"):
+    sw = f'<div class="sw">{cta} <span>&rarr;</span></div>' if cta else ""
+    return f'<footer class="ft"><div class="fsoc">{socials()}</div>{sw}</footer>'
 
 
 def faq_css(v):
     return f"""
-.dots{{gap:7px}}
-.dots i{{width:11px;height:11px}}
-.dots i.on{{width:30px}}
-.topic{{display:flex;align-items:baseline;gap:16px}}
 .topic .kick{{font-family:'Pacifico';color:var(--pink);font-size:{pick(v, '44px', '50px')};line-height:1.3}}
-.topic h1{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '80px', '90px')};line-height:1}}
-.qa{{display:flex;flex-direction:column;gap:{pick(v, '16px', '22px')}}}
-.q{{position:relative;align-self:flex-start;max-width:92%;display:flex;align-items:center;gap:16px;background:var(--pink);
-  border:3px solid var(--ink);border-radius:30px 30px 30px 8px;padding:{pick(v, '16px 30px 16px 16px', '20px 34px 20px 18px')};
-  box-shadow:5px 5px 0 var(--ink)}}
-.q .no{{flex:none;display:grid;place-items:center;min-width:{pick(v, '72px', '84px')};height:{pick(v, '72px', '84px')};border-radius:50%;
-  background:var(--ink);color:#fff;font-family:'Lilita';font-size:{pick(v, '29px', '33px')}}}
-.q h3{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '42px', '50px')};line-height:1.05}}
-.a{{position:relative;align-self:flex-end;width:94%;display:flex;gap:16px;background:#fff;border:3px solid var(--ink);
-  border-radius:30px 30px 8px 30px;padding:{pick(v, '22px 28px 24px 20px', '28px 32px 30px 24px')};box-shadow:5px 5px 0 var(--ink)}}
-.a .av{{flex:none;width:{pick(v, '68px', '80px')};height:{pick(v, '68px', '80px')};border-radius:50%;border:3px solid var(--ink);
+.topic h1{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '84px', '92px')};line-height:1}}
+.qa{{display:flex;flex-direction:column;gap:{pick(v, '26px', '34px')}}}
+.q{{position:relative;display:flex;align-items:center;gap:22px;background:var(--pink);border:4px solid var(--ink);
+  border-radius:40px 40px 40px 10px;padding:{pick(v, '26px 34px 26px 24px', '32px 38px 32px 28px')};box-shadow:8px 8px 0 var(--ink)}}
+.q .no{{flex:none;display:grid;place-items:center;width:{pick(v, '96px', '108px')};height:{pick(v, '96px', '108px')};border-radius:50%;
+  background:var(--ink);color:#fff;font-family:'Lilita';font-size:{pick(v, '62px', '70px')};line-height:1}}
+.q h3{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '58px', '64px')};line-height:1.05}}
+.a{{position:relative;align-self:flex-end;width:96%;display:flex;gap:20px;background:#fff;border:4px solid var(--ink);
+  border-radius:40px 40px 10px 40px;padding:{pick(v, '30px 34px 32px 26px', '36px 38px 38px 30px')};box-shadow:8px 8px 0 var(--ink)}}
+.a .av{{flex:none;width:{pick(v, '84px', '92px')};height:{pick(v, '84px', '92px')};border-radius:50%;border:3px solid var(--ink);
   background:#fff;overflow:hidden}}
 .a .av img{{width:100%;height:100%;object-fit:cover}}
-.a .body{{flex:1;min-width:0;font-size:{pick(v, '31px', '37px')};font-weight:600;line-height:1.3}}
-.a .body b{{font-weight:800;background:var(--pinkl);padding:0 5px;border-radius:6px}}
-.a .sm{{font-size:{pick(v, '24px', '29px')};margin-top:10px;color:#4a453e}}
+.a .body{{flex:1;min-width:0;font-size:{pick(v, '38px', '43px')};font-weight:600;line-height:1.3}}
+.a .body b{{font-weight:800;background:var(--pinkl);padding:0 6px;border-radius:8px}}
+.a .sm{{font-size:{pick(v, '28px', '32px')};margin-top:16px;color:#4a453e}}
 
-.two{{display:flex;gap:14px}}
-.opt{{flex:1;border:3px solid var(--ink);border-radius:20px;padding:12px 16px;background:#FBF7EF}}
+.two{{display:flex;flex-direction:column;gap:16px}}
+.opt{{border:3px solid var(--ink);border-radius:24px;padding:{pick(v, '16px 22px', '22px 26px')};background:#FBF7EF}}
 .opt.dark{{background:var(--ink);color:#fff}}
-.opt .tg{{display:inline-block;font-family:'Lilita';font-size:{pick(v, '20px', '23px')};letter-spacing:1px;padding:1px 10px;border-radius:999px;
-  border:2px solid var(--ink);background:var(--pinkl);color:var(--ink)}}
+.opt .tg{{display:inline-block;font-family:'Lilita';font-size:{pick(v, '24px', '27px')};letter-spacing:1px;padding:2px 14px;border-radius:999px;
+  border:3px solid var(--ink);background:var(--pinkl);color:var(--ink)}}
 .opt.dark .tg{{background:var(--pink)}}
-.a .body .opt>b{{display:block;font-family:'Lilita';font-weight:400;font-size:{pick(v, '34px', '40px')};margin-top:6px;background:none;padding:0}}
-.opt p{{font-size:{pick(v, '24px', '28px')};line-height:1.2;margin-top:2px}}
-.opt em{{display:block;font-style:normal;font-family:'Lilita';font-size:{pick(v, '38px', '46px')};margin-top:6px}}
-.opt em small{{font-size:.55em}}
+.a .body .opt>b{{display:block;font-family:'Lilita';font-weight:400;font-size:{pick(v, '44px', '50px')};margin-top:8px;background:none;padding:0}}
+.opt p{{font-size:{pick(v, '30px', '33px')};line-height:1.2;margin-top:2px}}
+.opt em{{display:block;font-style:normal;font-family:'Lilita';font-size:{pick(v, '50px', '56px')};margin-top:8px}}
+.opt em small{{font-size:.5em}}
 
-.mini{{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
-.mini div{{display:grid;grid-template-columns:1fr auto;align-items:center;border:3px solid var(--ink);border-radius:18px;
-  padding:{pick(v, '10px 16px', '14px 18px')};background:#FBF7EF}}
-.a .body .mini b{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '30px', '36px')};background:none;padding:0}}
-.mini small{{grid-row:2;font-size:{pick(v, '19px', '22px')};color:#6f685d;line-height:1.1}}
-.mini em{{grid-row:1/3;grid-column:2;font-style:normal;font-family:'Lilita';font-size:{pick(v, '32px', '38px')};color:#D9586A}}
+.mini{{display:flex;flex-direction:column;gap:14px}}
+.mini div{{display:grid;grid-template-columns:1fr auto;align-items:center;border:3px solid var(--ink);border-radius:22px;
+  padding:{pick(v, '12px 22px', '18px 24px')};background:#FBF7EF}}
+.a .body .mini b{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '40px', '46px')};background:none;padding:0;line-height:1}}
+.mini small{{grid-row:2;font-size:{pick(v, '24px', '27px')};color:#6f685d;line-height:1.1}}
+.mini em{{grid-row:1/3;grid-column:2;font-style:normal;font-family:'Lilita';font-size:{pick(v, '46px', '52px')};color:#D9586A}}
 
-.chips{{display:flex;flex-wrap:wrap;gap:10px}}
-.chips span{{border:3px solid var(--ink);border-radius:999px;padding:4px 16px;background:var(--pinkl);font-weight:700;
-  font-size:{pick(v, '27px', '32px')}}}
+.chips{{display:flex;flex-wrap:wrap;gap:14px}}
+.chips span{{border:3px solid var(--ink);border-radius:999px;padding:6px 22px;background:var(--pinkl);font-weight:700;
+  font-size:{pick(v, '34px', '38px')}}}
 
-.steps{{list-style:none;display:flex;flex-direction:column;gap:{pick(v, '4px', '10px')}}}
-.steps li{{display:flex;align-items:center;gap:12px}}
-.steps i{{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;
-  font-style:normal;font-family:'Lilita';font-size:22px}}
+.steps{{list-style:none;display:flex;flex-direction:column;gap:{pick(v, '12px', '18px')}}}
+.steps li{{display:flex;align-items:center;gap:16px}}
+.steps i{{flex:none;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--ink);color:#fff;
+  font-style:normal;font-family:'Lilita';font-size:30px}}
 
-.rek{{display:flex;flex-direction:column;gap:{pick(v, '6px', '10px')}}}
-.rek div{{display:flex;align-items:center;justify-content:space-between;border:3px solid var(--ink);border-radius:16px;
-  padding:{pick(v, '3px 8px', '6px 10px')};background:#FBF7EF}}
-.rek span{{font-weight:800;font-size:{pick(v, '22px', '26px')};background:var(--ink);color:#fff;border-radius:10px;padding:2px 14px;
-  min-width:150px;text-align:center}}
-.a .body .rek div b{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '34px', '40px')};letter-spacing:1px;background:none;
-  padding:0 8px}}
+.ft .sw{{margin-left:auto}}
+.more{{display:flex;align-items:center;justify-content:center;gap:14px;align-self:center;border:3px dashed var(--ink);
+  border-radius:999px;padding:8px 26px 8px 10px;font-weight:700;font-size:{pick(v, '26px', '30px')}}}
+.more b{{font-family:'Lilita';font-weight:400;font-size:1.2em}}
+.rek{{display:flex;flex-direction:column;gap:{pick(v, '12px', '16px')}}}
+.rek div{{display:flex;align-items:center;justify-content:space-between;border:3px solid var(--ink);border-radius:20px;
+  padding:{pick(v, '8px 14px 8px 10px', '12px 16px 12px 12px')};background:#FBF7EF}}
+.rek span{{font-weight:800;font-size:{pick(v, '26px', '29px')};background:var(--ink);color:#fff;border-radius:12px;padding:4px 16px;
+  min-width:170px;text-align:center}}
+.a .body .rek div b{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '44px', '50px')};letter-spacing:1px;background:none;
+  padding:0}}
 """
 
 
-# ---- slide 1: opening --------------------------------------------------------------------
-def s_open(w, h, v, i=1):
+# ---- opening --------------------------------------------------------------------
+def s_open(w, h, v):
     qs = ["Raw milk harus direbus?", "Tahan berapa hari?", "Pakai pengawet nggak?", "Bayarnya gimana?"]
     css = f"""
 .hero{{position:relative}}
@@ -214,39 +195,48 @@ def s_open(w, h, v, i=1):
     gap = 116 if not v else 156
     bubs = "".join(f'<div class="bub" style="top:{20 + n * gap}px;left:{[0, 40, 10, 60][n]}px"><i>?</i>{q}</div>'
                    for n, q in zip(tops, qs))
-    body = f"""{header(i)}
+    body = f"""{header()}
 <div class="grow">
 <div class="hero"><div class="kick">Yang sering ditanya</div><h1>FAQ<span>.</span></h1>
   <div class="sub">Tanya Jawab Susu Murni<small>Semua yang kamu perlu tahu soal susu It's Nyusu Time, dari pilihan susu
   sampai cara order.</small></div></div>
 <div class="stage">{bubs}<div class="disc"></div><img class="bag" src="{BAG}"></div>
 </div>
-{footer(i)}"""
+{footer()}"""
     return page(w, h, v, faq_css(v) + css, body)
 
 
-# ---- slide 2-9: tanya jawab ---------------------------------------------------------------
-def s_faq(n):
-    topic, pairs = FAQ[n]
+# Isi tanya jawab diperbesar otomatis (maks 1,3x) sampai slide terisi; baris "Masih ada pertanyaan?"
+# dibuang kalau tidak muat.
+FIT = """<script>document.fonts.ready.then(() => {
+  const g = document.querySelector('.grow'), q = document.querySelector('.qa'), m = document.querySelector('.more');
+  const over = () => {
+    const kids = [...g.children], gap = parseFloat(getComputedStyle(g).rowGap) || 0;
+    const used = kids.reduce((t, k) => t + k.getBoundingClientRect().height, 0) + gap * (kids.length - 1);
+    return used > g.clientHeight - 30;
+  };
+  if (over()) m.remove();
+  for (let z = 1.02; z <= 1.3 && !over(); z += 0.02) q.style.zoom = z;
+  if (over()) q.style.zoom = Math.max(1, parseFloat(q.style.zoom || 1) - 0.02);
+});</script>"""
 
-    def make(w, h, v, i=n + 2):
-        items = ""
-        for k, (q, a) in enumerate(pairs):
-            no = n * 2 + k + 1
-            body = a if a.lstrip().startswith("<div") or a.lstrip().startswith("<ol") else a
-            items += (f'<div class="qa"><div class="q"><span class="no">Q{no:02d}</span><h3>{q}</h3></div>'
-                      f'<div class="a"><span class="av"><img src="{LOGO}"></span><div class="body">{body}</div></div></div>')
-        page_body = f"""{header(i)}
-<div class="topic"><div><div class="kick">Tanya jawab</div><h1>{topic}</h1></div></div>
-<div class="grow">{items}</div>
-{footer(i)}"""
-        return page(w, h, v, faq_css(v), page_body)
+
+# ---- slide tanya jawab (1 pertanyaan per slide) ------------------------------------------
+def s_faq(topic, q, a):
+    def make(w, h, v):
+        body = f"""{header()}
+<div class="topic"><div class="kick">Tanya jawab</div><h1>{topic}</h1></div>
+<div class="grow"><div class="qa"><div class="q"><span class="no">?</span><h3>{q}</h3></div>
+  <div class="a"><span class="av"><img src="{LOGO}"></span><div class="body">{a}</div></div></div>
+  <div class="more"><span class="si wa">{ICON_WA}</span>Masih ada pertanyaan? Chat <b>{WA}</b></div></div>
+{footer()}"""
+        return page(w, h, v, faq_css(v), body).replace("</body>", FIT + "</body>")
 
     return make
 
 
-# ---- slide 10: penutup --------------------------------------------------------------------
-def s_close(w, h, v, i=N_SLIDES):
+# ---- penutup --------------------------------------------------------------------
+def s_close(w, h, v):
     css = f"""
 .end .kick{{font-family:'Pacifico';color:var(--pink);font-size:{pick(v, '46px', '52px')};line-height:1.3}}
 .end h1{{font-family:'Lilita';font-weight:400;font-size:{pick(v, '104px', '112px')};line-height:.95}}
@@ -270,7 +260,7 @@ def s_close(w, h, v, i=N_SLIDES):
 .thanks p{{font-size:{pick(v, '27px', '30px')};font-weight:600;line-height:1.25}}
 .thanks p b{{font-family:'Lilita';font-weight:400;font-size:1.3em;display:block}}
 """
-    body = f"""{header(i)}
+    body = f"""{header()}
 <div class="grow">
 <div class="end"><div class="kick">Belum ketemu jawabannya?</div><h1>MASIH ADA YANG MAU <span class="mk">DITANYAIN?</span></h1>
   <p>Jangan ragu, langsung tanya aja! Kami siap bantu pilih susu yang pas buat kamu &amp; keluarga.</p></div>
@@ -282,15 +272,11 @@ def s_close(w, h, v, i=N_SLIDES):
 <div class="thanks"><div class="disc"><img src="{BAG}"></div>
   <p><b>Makasih udah mampir!</b>Simpan post ini biar gampang dicari lagi, dan share ke teman yang suka nyusu 🤍</p></div>
 </div>
-{footer(i, 'Chat kami')}"""
+{footer(None)}"""
     return page(w, h, v, faq_css(v) + css, body)
 
 
-SLIDES = [("01-opening", s_open)]
-SLIDES += [(f"{n + 2:02d}-{t}", s_faq(n)) for n, t in enumerate(
-    ["perbandingan", "pilihan-susu", "isi-kesegaran", "penyimpanan", "rasa", "keamanan-olahan", "order-bayar",
-     "pengiriman"])]
-SLIDES += [("10-penutup", s_close)]
+SLIDES = [("faq-opening", s_open)] + [(f"faq-{slug}", s_faq(t, q, a)) for slug, t, q, a in FAQ] + [("faq-penutup", s_close)]
 
 
 def main():
@@ -310,8 +296,8 @@ def main():
                 print(png.relative_to(ROOT))
     if do_render:
         names = [n for n, _ in SLIDES]
-        sheet([[OUT / fmt / f"{n}.png" for n in names[:5]] for fmt in FORMATS] +
-              [[OUT / fmt / f"{n}.png" for n in names[5:]] for fmt in FORMATS], OUT / "preview-faq.jpg", th=700)
+        rows = [names[k:k + 6] for k in range(0, len(names), 6)]
+        sheet([[OUT / fmt / f"{n}.png" for n in r] for fmt in FORMATS for r in rows], OUT / "preview-faq.jpg", th=640)
 
 
 if __name__ == "__main__":
