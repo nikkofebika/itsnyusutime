@@ -521,3 +521,46 @@ Tips: `S2-cara-simpan` bagus dikirim juga ke pelanggan via WhatsApp setiap kali 
 ```
 Sebenarnya susu UHT umumnya nggak pakai pengawet kak 🙏 Awetnya karena dipanaskan suhu sangat tinggi lalu dikemas steril. Bedanya dengan susu murni kami ada di komposisi (100% susu, tanpa tambahan apa pun) dan kesegarannya (diperah di hari pengiriman) 🥛
 ```
+
+---
+
+# Carousel FAQ: "Tanya Jawab Susu Murni"
+Script: `python3 scripts/build_faq.py`. Isi tanya-jawab ada di daftar `FAQ` di dalam script, ubah teksnya di sana lalu render ulang.
+
+| Platform | File | Format |
+|---|---|---|
+| Instagram feed | `faq-4x5/01` → `10` | Carousel 10 slide |
+| Threads | `faq-4x5/01` → `10` | Post gambar carousel |
+| TikTok | `faq-9x16/01` → `10` | Mode foto + musik santai |
+| Instagram Story | `faq-9x16/01` → `10` | Lalu simpan ke **Highlight "FAQ"** biar calon pembeli gampang nemu |
+
+Isi: 16 pertanyaan (Q01–Q16) dalam 8 slide: perbandingan, pilihan susu, isi & kesegaran, penyimpanan, rasa, keamanan & olahan, order & bayar, pengiriman. Slide 10 penutup: tanya via DM atau WhatsApp.
+
+## Instagram
+```
+FAQ: Yang paling sering ditanya soal susu murni 🥛🐄
+
+Raw milk harus direbus? Tahan berapa hari? Susu kemasan pakai pengawet nggak? Bayarnya gimana? Semua jawabannya ada di sini, geser sampai habis ya 👉
+
+Masih ada yang mau ditanyain? Langsung aja:
+📲 WhatsApp: 0856-9197-7176
+💬 DM @its_nyusutime
+
+Simpan post ini biar gampang dicari lagi 📌 dan share ke teman yang suka nyusu!
+
+#itsnyusutime #faq #susumurni #sususapimurni #sususapisegar #rawmilk #susupasteurisasi #freshmilk #susucitraraya #citraraya #sususapitangerang
+```
+
+## TikTok
+```
+16 pertanyaan yang paling sering ditanya soal susu murni 🥛 Raw milk harus direbus? Tahan berapa lama? Bayarnya gimana? Masih ada pertanyaan? Chat WA 0856-9197-7176 atau DM @its_nyusutime #itsnyusutime #susumurni #faq #rawmilk #fyp
+```
+
+## Threads
+```
+FAQ susu murni It's Nyusu Time 🥛
+
+Dari "pasteurisasi atau raw milk?", cara simpan, sampai cara bayar, semuanya ada di sini.
+
+Belum ketemu jawabannya? DM aja atau chat WA 0856-9197-7176, kami siap bantu 🤍
+```
