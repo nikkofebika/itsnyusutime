@@ -1,0 +1,121 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Lilita';src:url(../../fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:'Pacifico';src:url(../../fonts/Pacifico-Regular.ttf)}
+@font-face{font-family:'Baloo';src:url(../../fonts/Baloo2-wght.ttf);font-weight:400 800}
+:root{--ink:#1A1A1A;--cream:#F6F0E4;--pink:#F08A93;--W:1080px;--H:1350px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;overflow:hidden;background:var(--cream)}
+.canvas{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:'Baloo';color:var(--ink);
+  background:radial-gradient(circle at 50% 38%,#fffdf8 0,var(--cream) 62%)}
+.spots{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.content{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center}
+.content>*{flex-shrink:0}
+
+.outline{font-family:'Lilita';font-weight:400;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;
+  text-shadow:9px 9px 0 var(--ink);letter-spacing:1px;line-height:.95}
+.script{font-family:'Pacifico';color:var(--pink);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;
+  text-shadow:5px 5px 0 var(--ink)}
+
+.sticker{border:6px solid var(--ink);border-radius:30px;box-shadow:12px 12px 0 var(--ink);overflow:hidden;background:#fff}
+.sticker img{display:block;width:100%;height:100%;object-fit:cover}
+
+.pcard{position:relative;border:6px solid var(--ink);border-radius:30px;padding:46px 28px 26px;text-align:center}
+.pcard.dark{background:var(--ink);color:#fff;box-shadow:12px 12px 0 var(--pink)}
+.pcard.pink{background:var(--pink);color:var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.ptag{position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(-3deg);font-family:'Lilita';font-size:30px;
+  letter-spacing:2px;padding:6px 22px;border:5px solid var(--ink);border-radius:999px;white-space:nowrap}
+.dark .ptag{background:var(--pink);color:var(--ink)}
+.pink .ptag{background:#fff;color:var(--ink)}
+.pname{font-weight:700;font-size:28px;line-height:1.05}
+.pname span{font-family:'Lilita';font-weight:400;font-size:44px;display:block;margin-top:4px}
+.price{font-family:'Lilita';font-size:92px;line-height:1;margin-top:12px;white-space:nowrap}
+.price .rp{font-size:40px;vertical-align:top;margin-right:6px;position:relative;top:10px}
+.per{font-weight:700;font-size:26px;margin-top:2px;opacity:.85}
+
+.badges{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:12px;background:#fff;border:5px solid var(--ink);border-radius:999px;
+  padding:6px 22px 6px 6px;font-weight:800;font-size:26px;box-shadow:6px 6px 0 var(--ink);white-space:nowrap}
+.bi{display:grid;place-items:center;min-width:52px;height:52px;padding:0 8px;border-radius:999px;background:var(--ink);
+  color:#fff;font-family:'Lilita';font-weight:400;font-size:24px}
+.note{font-size:24px;font-weight:600;text-align:center}
+.note b{font-weight:800;background:var(--pink);padding:0 8px;border-radius:8px}
+
+.contact{width:100%;display:flex;flex-direction:column;align-items:center}
+.ongkir{position:relative;z-index:2;margin-bottom:-12px;background:var(--pink);color:var(--ink);border:5px solid var(--ink);
+  border-radius:999px;padding:5px 26px 7px;font-weight:700;font-size:24px;white-space:nowrap;transform:rotate(-1.2deg);
+  box-shadow:5px 5px 0 var(--ink)}
+.ongkir b{font-family:'Lilita';font-weight:400;font-size:28px;letter-spacing:.5px;margin-right:4px}
+.ongkir .moto{margin-right:8px}
+.ongkir .dot{margin:0 10px;font-weight:800}
+.contact .footer{padding-top:28px}
+.footer{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;background:var(--ink);color:#fff;
+  border-radius:28px;padding:18px 34px;box-shadow:0 0 0 6px #fff,10px 10px 0 6px var(--pink)}
+.ci{display:flex;align-items:center;gap:10px}
+.ic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--pink);color:var(--ink)}
+.ic svg{width:38px;height:38px}
+.ct{display:flex;flex-direction:column;line-height:1.05;margin-left:6px}
+.ct small{font-size:19px;font-weight:600;opacity:.75}
+.ct b{font-family:'Lilita';font-weight:400;font-size:36px;letter-spacing:.5px;white-space:nowrap}
+.sep{width:3px;align-self:stretch;background:rgba(255,255,255,.25);border-radius:2px}
+
+.content{padding:56px 60px 60px;justify-content:space-between}
+.head{text-align:center}
+.head .script{font-size:46px;line-height:1.3}
+.head h1{font-size:96px}
+.cards{display:flex;gap:44px;width:100%}
+.prod{flex:1;display:flex;flex-direction:column;border:6px solid var(--ink);border-radius:32px;overflow:hidden;
+  box-shadow:12px 12px 0 var(--ink);background:#fff}
+.prod.dark{box-shadow:12px 12px 0 var(--pink)}
+.prod .ph{height:330px;border-bottom:6px solid var(--ink)}
+.prod .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.prod .info{position:relative;flex:1;padding:44px 24px 26px;text-align:center}
+.prod.dark .info{background:var(--ink);color:#fff}
+.prod.pink .info{background:var(--pink)}
+.prod .ptag{top:-28px}
+.prod.dark .ptag{background:var(--pink);color:var(--ink)}
+.prod.pink .ptag{background:#fff}
+.prod .desc{font-size:24px;font-weight:600;line-height:1.2;margin-top:12px}
+.prod .desc b{font-weight:800}
+.prod .price{font-size:84px}
+</style></head>
+<body><div class="canvas"><svg class="spots" viewBox="0 0 1080 1350" fill="#1A1A1A"><path d="M118.2,58.6 C120.7,77.4 109.8,91.0 90.8,106.9 C71.8,122.8 26.7,149.0 4.1,154.1 C-18.4,159.3 -27.1,150.1 -44.5,137.7 C-61.9,125.4 -92.3,101.2 -100.2,80.0 C-108.2,58.9 -98.4,29.8 -92.3,11.0 C-86.3,-7.8 -82.9,-27.1 -63.9,-32.8 C-45.0,-38.5 -1.8,-27.8 21.4,-23.3 C44.6,-18.8 59.4,-19.3 75.5,-5.6 C91.6,8.0 115.6,39.9 118.2,58.6Z" transform="rotate(103 0 54)"/><path d="M1204.4,71.5 C1209.2,92.5 1201.7,118.4 1181.4,133.6 C1161.1,148.8 1108.2,162.9 1082.4,162.8 C1056.6,162.8 1046.6,140.0 1026.5,133.2 C1006.4,126.3 968.8,136.3 961.6,121.7 C954.3,107.0 971.0,70.3 983.0,45.4 C995.0,20.5 1016.6,-17.0 1033.5,-27.7 C1050.4,-38.5 1064.2,-24.9 1084.1,-19.1 C1104.0,-13.2 1132.7,-7.9 1152.7,7.2 C1172.8,22.3 1199.6,50.4 1204.4,71.5Z" transform="rotate(9 1080 68)"/><path d="M56.5,742.9 C56.0,753.8 49.1,763.0 42.3,769.4 C35.5,775.8 29.3,778.5 15.4,781.3 C1.5,784.1 -30.4,790.4 -41.2,786.2 C-51.9,782.0 -47.7,765.1 -49.3,756.2 C-50.8,747.4 -54.2,741.1 -50.6,733.1 C-47.1,725.1 -37.3,713.9 -28.0,708.1 C-18.7,702.4 -7.1,699.1 5.0,698.4 C17.2,697.7 36.3,696.5 44.9,703.9 C53.5,711.3 56.9,732.0 56.5,742.9Z" transform="rotate(1 0 743)"/><path d="M1146.0,944.5 C1147.7,956.3 1147.7,979.0 1139.0,986.8 C1130.4,994.6 1109.3,990.2 1094.0,991.1 C1078.7,992.1 1059.0,998.2 1047.1,992.5 C1035.2,986.8 1025.5,968.4 1022.7,956.9 C1019.9,945.4 1026.0,933.7 1030.0,923.5 C1034.0,913.4 1036.9,903.4 1046.7,896.0 C1056.5,888.6 1075.0,875.7 1088.7,879.1 C1102.5,882.4 1119.6,905.0 1129.1,915.9 C1138.7,926.8 1144.4,932.7 1146.0,944.5Z" transform="rotate(82 1080 945)"/><path d="M128.5,1352.8 C133.9,1370.0 149.0,1383.2 136.4,1396.8 C123.7,1410.4 76.6,1429.6 52.7,1434.5 C28.8,1439.3 13.0,1433.1 -6.9,1426.0 C-26.7,1418.8 -59.6,1411.4 -66.3,1391.8 C-73.1,1372.1 -55.0,1325.4 -47.5,1307.9 C-40.0,1290.4 -41.0,1292.4 -21.4,1286.7 C-1.7,1280.9 49.6,1271.9 70.5,1273.1 C91.5,1274.3 94.8,1280.7 104.5,1294.0 C114.1,1307.2 123.2,1335.7 128.5,1352.8Z" transform="rotate(89 43 1350)"/><path d="M1135.5,1353.2 C1139.2,1370.9 1140.4,1394.6 1125.9,1408.9 C1111.4,1423.3 1070.0,1436.2 1048.3,1439.4 C1026.6,1442.5 1013.9,1439.8 995.8,1427.8 C977.6,1415.9 945.6,1386.4 939.3,1367.6 C932.9,1348.9 948.5,1331.2 957.5,1315.3 C966.4,1299.3 974.3,1280.1 993.1,1271.9 C1011.9,1263.7 1051.9,1261.0 1070.4,1266.2 C1088.9,1271.3 1093.1,1288.3 1103.9,1302.8 C1114.8,1317.3 1131.9,1335.5 1135.5,1353.2Z" transform="rotate(128 1048 1350)"/></svg><div class="content">
+<div class="head"><div class="script">Pilih susumu!</div><h1 class="outline">2 PILIHAN SEGAR</h1></div>
+<div class="cards">
+
+<div class="prod dark">
+  <div class="ph"><img src="../../images/7.jpeg"></div>
+  <div class="info">
+    <div class="ptag">MATANG</div>
+    <div class="pname">Susu Sapi<br><span>Pasteurisasi</span></div>
+    <div class="price"><span class="rp">Rp</span>26.000</div>
+    <div class="per">per liter</div>
+    <div class="desc">Sudah dipasteurisasi.<br>Praktis untuk diminum &amp; diolah.</div>
+  </div>
+</div>
+
+<div class="prod pink">
+  <div class="ph"><img src="../../images/9.jpeg"></div>
+  <div class="info">
+    <div class="ptag">MENTAH</div>
+    <div class="pname">Susu Sapi<br><span>Raw Milk</span></div>
+    <div class="price"><span class="rp">Rp</span>25.000</div>
+    <div class="per">per liter</div>
+    <div class="desc">Murni tanpa proses.<br><b>Wajib direbus dulu</b> sebelum diminum.</div>
+  </div>
+</div>
+</div>
+<div class="badges"><div class="badge"><span class="bi">1L</span>Kemasan 1 Liter</div><div class="badge"><span class="bi">✓</span>Fresh setiap hari</div><div class="badge"><span class="bi">COD</span>Bisa antar / COD</div></div>
+
+<div class="contact"><div class="ongkir"><span class="moto">🛵</span><b>GRATIS ONGKIR</b> area Citra Raya<span class="dot">·</span>luar area ongkir sesuai jarak</div>
+<div class="footer">
+  <div class="ci">
+    <span class="ic"><svg viewBox="0 0 32 32"><path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.9c0 2.4.7 4.6 1.9 6.5L3.5 28.5l6.3-1.8c1.8 1 3.9 1.6 6.2 1.6 6.9 0 12.5-5.6 12.5-12.4S22.9 3.5 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><g transform="translate(8.6 8.6) scale(.62)"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg></span>
+    <div class="ct"><small>WhatsApp / Order</small><b>0856-9197-7176</b></div>
+  </div>
+  <div class="sep"></div>
+  <div class="ci">
+    <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="5" width="22" height="22" rx="6.5"/><circle cx="16" cy="16" r="5.2"/><circle cx="22.6" cy="9.4" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="ic"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M21.6 4h-4.3v15.9a3.7 3.7 0 1 1-3.7-3.7c.4 0 .8.1 1.1.2v-4.4a8 8 0 1 0 6.9 7.9v-8a10.2 10.2 0 0 0 5.9 1.9V9.5A5.9 5.9 0 0 1 21.6 4z"/></svg></span><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M21.5 14.6c-.4-3.6-2.6-5.5-5.7-5.5-2.3 0-4 1-5 2.6"/><path d="M21.6 14.8c-3.8-.9-9.2-.6-9.2 3.1 0 3.6 6.5 3.8 8.4.6 1.3-2.2 1.2-5.4 1-6.5"/><path d="M21.7 15.2c3.3 1.5 4.6 4.7 3.2 7.6-1.7 3.5-5.3 5.2-9 5.2C9.2 28 5 23.4 5 16S9.2 4 15.9 4c5.3 0 8.9 2.7 10.3 7.1"/></svg></span>
+    <div class="ct"><small>Instagram · TikTok · Threads</small><b>@its_nyusutime</b></div>
+  </div>
+</div></div></div></div></body></html>

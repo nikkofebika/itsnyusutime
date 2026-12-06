@@ -1,0 +1,151 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Lilita';src:url(../../fonts/LilitaOne-Regular.ttf)}
+@font-face{font-family:'Pacifico';src:url(../../fonts/Pacifico-Regular.ttf)}
+@font-face{font-family:'Baloo';src:url(../../fonts/Baloo2-wght.ttf);font-weight:400 800}
+:root{--ink:#1A1A1A;--cream:#F6F0E4;--pink:#F08A93;--W:1080px;--H:1920px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
+.canvas{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:'Baloo';color:var(--ink);
+  background:radial-gradient(circle at 50% 38%,#fffdf8 0,var(--cream) 62%)}
+.spots{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.content{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center}
+.content>*{flex-shrink:0}
+
+.outline{font-family:'Lilita';font-weight:400;color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;
+  text-shadow:9px 9px 0 var(--ink);letter-spacing:1px;line-height:.95}
+.script{font-family:'Pacifico';color:var(--pink);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;
+  text-shadow:5px 5px 0 var(--ink)}
+
+.sticker{border:6px solid var(--ink);border-radius:30px;box-shadow:12px 12px 0 var(--ink);overflow:hidden;background:#fff}
+.sticker img{display:block;width:100%;height:100%;object-fit:cover}
+
+.pcard{position:relative;border:6px solid var(--ink);border-radius:30px;padding:46px 28px 26px;text-align:center}
+.pcard.dark{background:var(--ink);color:#fff;box-shadow:12px 12px 0 var(--pink)}
+.pcard.pink{background:var(--pink);color:var(--ink);box-shadow:12px 12px 0 var(--ink)}
+.ptag{position:absolute;top:-26px;left:50%;transform:translateX(-50%) rotate(-3deg);font-family:'Lilita';font-size:30px;
+  letter-spacing:2px;padding:6px 22px;border:5px solid var(--ink);border-radius:999px;white-space:nowrap}
+.dark .ptag{background:var(--pink);color:var(--ink)}
+.pink .ptag{background:#fff;color:var(--ink)}
+.pname{font-weight:700;font-size:28px;line-height:1.05}
+.pname span{font-family:'Lilita';font-weight:400;font-size:44px;display:block;margin-top:4px}
+.price{font-family:'Lilita';font-size:92px;line-height:1;margin-top:12px;white-space:nowrap}
+.price .rp{font-size:40px;vertical-align:top;margin-right:6px;position:relative;top:10px}
+.per{font-weight:700;font-size:26px;margin-top:2px;opacity:.85}
+
+.badges{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.badge{display:flex;align-items:center;gap:12px;background:#fff;border:5px solid var(--ink);border-radius:999px;
+  padding:6px 22px 6px 6px;font-weight:800;font-size:26px;box-shadow:6px 6px 0 var(--ink);white-space:nowrap}
+.bi{display:grid;place-items:center;min-width:52px;height:52px;padding:0 8px;border-radius:999px;background:var(--ink);
+  color:#fff;font-family:'Lilita';font-weight:400;font-size:24px}
+.note{font-size:24px;font-weight:600;text-align:center}
+.note b{font-weight:800;background:var(--pink);padding:0 8px;border-radius:8px}
+
+.contact{width:100%;display:flex;flex-direction:column;align-items:center}
+.ongkir{position:relative;z-index:2;margin-bottom:-12px;background:var(--pink);color:var(--ink);border:5px solid var(--ink);
+  border-radius:999px;padding:5px 26px 7px;font-weight:700;font-size:24px;white-space:nowrap;transform:rotate(-1.2deg);
+  box-shadow:5px 5px 0 var(--ink)}
+.ongkir b{font-family:'Lilita';font-weight:400;font-size:28px;letter-spacing:.5px;margin-right:4px}
+.ongkir .moto{margin-right:8px}
+.ongkir .dot{margin:0 10px;font-weight:800}
+.contact .footer{padding-top:28px}
+.footer{display:flex;align-items:center;justify-content:center;gap:24px;width:100%;background:var(--ink);color:#fff;
+  border-radius:28px;padding:18px 34px;box-shadow:0 0 0 6px #fff,10px 10px 0 6px var(--pink)}
+.ci{display:flex;align-items:center;gap:10px}
+.ic{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--pink);color:var(--ink)}
+.ic svg{width:38px;height:38px}
+.ct{display:flex;flex-direction:column;line-height:1.05;margin-left:6px}
+.ct small{font-size:19px;font-weight:600;opacity:.75}
+.ct b{font-family:'Lilita';font-weight:400;font-size:36px;letter-spacing:.5px;white-space:nowrap}
+.sep{width:3px;align-self:stretch;background:rgba(255,255,255,.25);border-radius:2px}
+
+.head-row{display:flex;align-items:center;gap:24px;width:100%}
+.head-row .logo{flex:none;width:190px;height:190px}
+.head-row .script{font-size:44px;line-height:1.3}
+.head-col{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%}
+.head-col .logo{width:220px;height:220px;margin-bottom:4px}
+.head-col .script{font-size:52px;line-height:1.3}
+.sub{font-size:30px;font-weight:700;line-height:1.15;margin-top:12px}
+
+.burst{position:absolute;z-index:3;width:320px;height:320px;border-radius:50%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;border:6px solid var(--ink);transform:rotate(-8deg);
+  outline:4px dashed currentColor;outline-offset:-24px}
+.burst .k{font-weight:800;font-size:26px;letter-spacing:3px}
+.burst .v{font-family:'Lilita';font-size:70px;line-height:1;white-space:nowrap}
+.burst .v span{font-size:30px;vertical-align:top;position:relative;top:8px;margin-right:4px}
+.burst .u{font-weight:800;font-size:26px}
+.burst.ink{background:var(--ink);color:#fff;box-shadow:10px 10px 0 #fff}
+.burst.pink{background:var(--pink);color:var(--ink);box-shadow:10px 10px 0 var(--ink)}
+
+.stage{position:relative;width:100%}
+.stage .sticker{position:absolute}
+
+.chips{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;width:100%}
+.chip{background:#fff;border:5px solid var(--ink);border-radius:999px;padding:8px 24px;font-weight:800;font-size:27px;
+  box-shadow:6px 6px 0 var(--ink);white-space:nowrap}
+.chip i{font-style:normal;color:var(--pink);-webkit-text-stroke:1px var(--ink);margin-right:6px}
+
+.strip{display:flex;width:100%;border:6px solid var(--ink);border-radius:28px;overflow:hidden;box-shadow:10px 10px 0 var(--ink)}
+.seg{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 24px}
+.seg.dark{background:var(--ink);color:#fff}
+.seg.pink{background:var(--pink);color:var(--ink);border-left:6px solid var(--ink)}
+.seg small{font-weight:800;font-size:25px;line-height:1.05}
+.seg small em{display:block;font-style:normal;font-weight:600;font-size:20px;opacity:.8}
+.seg b{font-family:'Lilita';font-weight:400;font-size:60px;line-height:1;white-space:nowrap}
+.seg b span{font-size:28px;vertical-align:top;position:relative;top:6px;margin-right:3px}
+
+.canvas{background:radial-gradient(circle at 50% 35%,#fffdf8 0,#EEF0DC 70%)}
+.content{padding:56px 70px 60px;justify-content:space-between}
+h1{font-size:88px}
+.photos{position:relative;width:100%;height:330px}
+.photos .sticker{position:absolute;width:470px;height:300px}
+.photos .a{left:0;top:10px;transform:rotate(-3deg)}
+.photos .b{right:0;top:20px;transform:rotate(3deg)}
+.flow{display:flex;align-items:flex-start;justify-content:space-between;width:100%}
+.step{width:270px;text-align:center}
+.step .c{width:150px;height:150px;margin:0 auto;border-radius:50%;background:#fff;border:6px solid var(--ink);
+  display:grid;place-items:center;font-size:76px;box-shadow:8px 8px 0 var(--ink)}
+.step:nth-child(3) .c{background:var(--pink)}
+.step h3{font-family:'Lilita';font-weight:400;font-size:32px;margin-top:16px;line-height:1}
+.step p{font-size:22px;font-weight:600;line-height:1.15;margin-top:4px}
+.arrow{flex:none;margin-top:58px;font-family:'Lilita';font-size:54px;color:var(--ink)}
+
+.content{padding:100px 80px 270px}
+h1{font-size:104px}
+.photos{height:420px}
+.photos .sticker{width:500px;height:380px}
+.photos .a{left:-20px}
+.photos .b{right:-20px;top:30px}
+</style></head>
+<body><div class="canvas"><svg class="spots" viewBox="0 0 1080 1920" fill="#1A1A1A"><path d="M91.0,49.5 C94.7,65.9 106.0,97.3 95.2,111.9 C84.4,126.4 51.9,133.8 26.1,136.8 C0.4,139.9 -37.9,140.7 -59.3,130.3 C-80.8,119.8 -95.2,90.7 -102.6,73.9 C-110.1,57.1 -109.4,45.4 -104.2,29.2 C-98.9,13.0 -90.9,-14.6 -71.4,-23.4 C-51.9,-32.3 -11.1,-30.2 12.9,-24.0 C37.0,-17.8 59.9,1.5 72.9,13.8 C85.9,26.0 87.3,33.2 91.0,49.5Z" transform="rotate(73 0 58)"/><path d="M1177.5,86.9 C1177.7,106.6 1164.3,130.3 1149.4,142.7 C1134.4,155.2 1106.9,161.1 1087.8,161.6 C1068.8,162.1 1049.9,153.6 1035.3,145.8 C1020.6,138.0 1007.9,133.7 1000.0,114.9 C992.1,96.1 985.0,53.7 987.9,33.0 C990.9,12.4 997.9,0.4 1017.7,-9.0 C1037.4,-18.4 1084.6,-29.0 1106.4,-23.4 C1128.1,-17.8 1136.3,6.4 1148.1,24.8 C1160.0,43.2 1177.2,67.3 1177.5,86.9Z" transform="rotate(119 1080 77)"/><path d="M67.9,1049.2 C70.0,1060.5 65.5,1086.0 54.3,1096.1 C43.2,1106.1 12.9,1109.8 1.0,1109.4 C-11.0,1109.1 -6.4,1099.7 -17.3,1094.1 C-28.3,1088.5 -57.9,1083.8 -64.7,1075.9 C-71.5,1067.9 -63.2,1055.8 -58.3,1046.4 C-53.4,1037.0 -44.9,1025.9 -35.3,1019.7 C-25.6,1013.5 -13.0,1007.8 -0.2,1009.2 C12.6,1010.6 30.2,1021.2 41.6,1027.9 C52.9,1034.5 65.8,1037.8 67.9,1049.2Z" transform="rotate(166 0 1056)"/><path d="M1141.1,1182.3 C1143.4,1193.7 1144.5,1211.7 1135.1,1222.1 C1125.8,1232.4 1102.1,1240.3 1085.2,1244.3 C1068.4,1248.3 1046.9,1249.9 1034.2,1246.0 C1021.5,1242.1 1013.2,1234.1 1008.9,1220.9 C1004.7,1207.7 1002.1,1179.9 1008.7,1166.7 C1015.3,1153.5 1036.4,1145.7 1048.6,1141.5 C1060.8,1137.2 1069.6,1139.1 1081.8,1141.2 C1094.0,1143.3 1111.9,1147.1 1121.8,1154.0 C1131.7,1160.9 1138.9,1171.0 1141.1,1182.3Z" transform="rotate(142 1080 1190)"/><path d="M161.0,1910.7 C162.3,1931.3 153.3,1975.1 136.2,1988.8 C119.2,2002.5 81.3,1994.2 58.4,1992.8 C35.6,1991.4 14.0,1986.2 -0.8,1980.4 C-15.6,1974.6 -26.0,1972.4 -30.2,1958.0 C-34.4,1943.6 -30.1,1911.3 -25.9,1893.8 C-21.7,1876.4 -23.1,1861.9 -5.0,1853.0 C13.1,1844.2 60.7,1838.7 82.9,1840.8 C105.1,1842.9 115.3,1854.0 128.3,1865.6 C141.3,1877.3 159.6,1890.2 161.0,1910.7Z" transform="rotate(26 54 1920)"/><path d="M1158.4,1933.7 C1158.4,1950.2 1125.7,1967.2 1108.6,1978.0 C1091.4,1988.7 1077.7,1995.0 1055.6,1998.1 C1033.5,2001.2 997.3,2002.8 975.8,1996.5 C954.3,1990.1 930.4,1978.2 926.4,1960.1 C922.5,1942.1 941.2,1909.0 952.0,1888.2 C962.9,1867.5 976.3,1843.5 991.8,1835.6 C1007.3,1827.8 1025.5,1833.9 1044.9,1841.2 C1064.4,1848.4 1089.6,1863.7 1108.5,1879.1 C1127.4,1894.5 1158.4,1917.2 1158.4,1933.7Z" transform="rotate(17 1037 1920)"/><path d="M625.7,1989.4 C625.1,2006.3 639.2,2024.0 625.7,2036.7 C612.1,2049.4 568.1,2062.1 544.3,2065.6 C520.4,2069.0 499.9,2065.4 482.4,2057.1 C465.0,2048.9 446.1,2033.7 439.5,2016.1 C432.9,1998.5 432.8,1968.5 442.7,1951.5 C452.7,1934.4 479.0,1922.8 499.1,1913.8 C519.3,1904.8 542.1,1894.1 563.7,1897.7 C585.3,1901.3 618.6,1920.3 629.0,1935.6 C639.3,1950.9 626.2,1972.6 625.7,1989.4Z" transform="rotate(79 540 1978)"/></svg><div class="content">
+
+<header class="head-col"><img class="logo" src="../../logo-final/its-nyusu-time-logo.png">
+  <div class="ht"><div class="script">Dari peternakan,</div><h1 class="outline ">LANGSUNG KE<br>RUMAHMU!</h1></div>
+</header>
+<div class="photos"><div class="sticker a"><img src="../../images/12.jpg"></div><div class="sticker b"><img src="../../images/11.jpg"></div></div>
+<div class="flow">
+  <div class="step"><div class="c">🐄</div><h3>Peternakan</h3><p>Susu sapi segar asli dari peternak</p></div>
+  <div class="arrow">&rarr;</div>
+  <div class="step"><div class="c">🥛</div><h3>Kemasan 1 Liter</h3><p>Fresh setiap hari, siap kirim</p></div>
+  <div class="arrow">&rarr;</div>
+  <div class="step"><div class="c">🛵</div><h3>Sampai Rumah</h3><p>Gratis ongkir Citra Raya, luar area sesuai jarak</p></div>
+</div>
+
+<div class="strip">
+  <div class="seg dark"><small>Pasteurisasi<em>matang · per liter</em></small><b><span>Rp</span>26.000</b></div>
+  <div class="seg pink"><small>Raw Milk*<em>mentah · per liter</em></small><b><span>Rp</span>25.000</b></div>
+</div>
+<div class="note">*Raw milk (susu mentah) <b>wajib direbus dulu</b> sebelum diminum.</div>
+
+<div class="contact"><div class="ongkir"><span class="moto">🛵</span><b>GRATIS ONGKIR</b> area Citra Raya<span class="dot">·</span>luar area ongkir sesuai jarak</div>
+<div class="footer">
+  <div class="ci">
+    <span class="ic"><svg viewBox="0 0 32 32"><path d="M16 3.5C9.1 3.5 3.5 9 3.5 15.9c0 2.4.7 4.6 1.9 6.5L3.5 28.5l6.3-1.8c1.8 1 3.9 1.6 6.2 1.6 6.9 0 12.5-5.6 12.5-12.4S22.9 3.5 16 3.5z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><g transform="translate(8.6 8.6) scale(.62)"><path fill="currentColor" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></g></svg></span>
+    <div class="ct"><small>WhatsApp / Order</small><b>0856-9197-7176</b></div>
+  </div>
+  <div class="sep"></div>
+  <div class="ci">
+    <span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8"><rect x="5" y="5" width="22" height="22" rx="6.5"/><circle cx="16" cy="16" r="5.2"/><circle cx="22.6" cy="9.4" r="1.4" fill="currentColor" stroke="none"/></svg></span><span class="ic"><svg viewBox="0 0 32 32"><path fill="currentColor" d="M21.6 4h-4.3v15.9a3.7 3.7 0 1 1-3.7-3.7c.4 0 .8.1 1.1.2v-4.4a8 8 0 1 0 6.9 7.9v-8a10.2 10.2 0 0 0 5.9 1.9V9.5A5.9 5.9 0 0 1 21.6 4z"/></svg></span><span class="ic"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"><path d="M21.5 14.6c-.4-3.6-2.6-5.5-5.7-5.5-2.3 0-4 1-5 2.6"/><path d="M21.6 14.8c-3.8-.9-9.2-.6-9.2 3.1 0 3.6 6.5 3.8 8.4.6 1.3-2.2 1.2-5.4 1-6.5"/><path d="M21.7 15.2c3.3 1.5 4.6 4.7 3.2 7.6-1.7 3.5-5.3 5.2-9 5.2C9.2 28 5 23.4 5 16S9.2 4 15.9 4c5.3 0 8.9 2.7 10.3 7.1"/></svg></span>
+    <div class="ct"><small>Instagram · TikTok · Threads</small><b>@its_nyusutime</b></div>
+  </div>
+</div></div></div></div></body></html>
